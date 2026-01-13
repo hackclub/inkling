@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+
+h1, h2, h3, p, span, a, ul, li{
+    @apply font-serif
+}
+
+h1, h2, h3 {
+    @apply py-3
+}
+
+h1 {
+    @apply text-3xl
+}
+
+h2 {
+    @apply text-2xl
+}
+
+h3 { 
+    @apply text-xl
+}
+
+
+ul {
+    @apply list-disc list-inside    
+}
+
+a {
+    @apply underline underline-offset-4 hover:decoration-wavy
+}
+
+.active { 
+    @apply bg-slate-800/10 border p-0 px-1
+}
+/* E-Ink Reload Effect */
+.eink-reload {
+  animation: eink-reload 0.4s ease-in-out;
+}
+
+@keyframes eink-reload {
+  0% {
+    background-color: rgba(97, 88, 50, 0.8);
+    color: inherit;
+  }
+  50% {
+    background-color: rgba(0, 0, 0, 0.9);
+    color: white;
+  }
+  100% {
+    background-color: rgba(97, 88, 50, 0.8);
+    color: inherit;
+  }
+}
+
+
+@keyframes eink-reload-dither {
+  0% {
+    filter: invert(0);
+  }
+  50% {
+    filter: invert(1);
+  }
+  100% {
+    filter: invert(0);
+  }
+}

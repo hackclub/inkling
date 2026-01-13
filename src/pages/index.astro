@@ -1,0 +1,57 @@
+---
+import Layout from "../layouts/Layout.astro"
+import Subheading from "../components/Subheading.astro"
+import File from "../components/File.astro"
+import Callout from "../components/Callout.astro"
+import Tabs from "../components/Tabs.astro"
+import DitherImage from "../components/DitherImage.astro"
+---
+
+	<Layout title = "Home">
+		<script>
+			import { annotate, annotationGroup } from 'rough-notation';
+			const a1 = annotate(document.querySelector('.highlight') as HTMLElement, { type: 'highlight', color: "#e6e685", animationDuration: 2000 });			
+			const a2 = annotate(document.querySelector('.rect') as HTMLElement, { type: 'box', color: "#cc7b70", strokeWidth: 2,  animationDuration: 2000 });			
+
+			const ag = annotationGroup([a1, a2]);
+			ag.show();
+		</script>
+		<p>Tinker - a <span class = "highlight">YSWS about making e-ink applications.</span></p> 
+		<br/>
+		<div class = "flex flex-col md:flex-row gap-4">
+			<div>
+				<p>E-ink is an power-efficient method of displaying content on a screen, and are known for being easy on the eyes. Kindles are the most well-known eink device.</p>
+				<br/>
+				<p>sdf</p>
+			</div>
+			<DitherImage className = "size-64 object-cover" alt = "a" src  = "https://media.licdn.com/dms/image/v2/D5612AQE8NiooxTxA3w/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1695825196046?e=2147483647&v=beta&t=2zU71mKLxGihkNQB5eMDjCgbD7srasN1gyEqowXMGV4"/>
+		</div>
+		<h2>My files</h2>
+
+		<div class = "flex flex-row flex-wrap gap-4 justify-between">
+			<Tabs tabs = {["Guides", "Submissions"]}>
+				<div class = "tab-panel">
+					<div class = "flex flex-row flex-wrap gap-4">
+						<File name = "What to build" url = "/build" className = "rect"/>
+						<File name = "Jailbreaking a Kindle" url = "/sdfkjsd"/>
+						<File name = "Submit" url = "/sdfkjsd"/>
+					</div>
+				</div>
+
+				<div class = "tab-panel">
+					<div class = "flex flex-row flex-wrap gap-4">
+						<p>No submissions yet!</p>
+					</div>
+				</div>
+			</Tabs>
+			</div>
+
+			<div>
+				<Subheading name = "Prizes"/>
+				<div class = "flex flex-row flex-wrap gap-4">
+					<File name = "Kindle Paperwhite"/>
+					<File name = "TRMNL display"/>
+				</div>
+			</div>
+		</div>
+	</Layout>

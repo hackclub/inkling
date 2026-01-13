@@ -1,0 +1,40 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  className?: string;
+}
+
+const { src, alt, className} = Astro.props;
+const filterId = `dither-${Math.random().toString(36).substr(2, 9)}`;
+---
+
+<img 
+  src={src} 
+  alt={alt} 
+  class={`dithered-image ${className || ''}`}
+  style={`filter: url(#${filterId});`}
+/>
+
+<svg style="height: 0; width: 0; position: absolute;" class = "eink-reload-dither">
+  <filter id={filterId} color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+    <feFlood flood-color="#000000" flood-opacity="0.50" x="0%" y="0%" result="flood"/>
+    <feBlend mode="normal" x="0%" y="0%" in="SourceGraphic" in2="flood" result="blend1"/>
+    <feImage xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAA5ElEQVQYlQXBgQbCUABA0fdrk0ySSZJJkiRJMjOTTGZmkiRJZiYzyczMzGQmfdrtHPH7/TgcDuR5zna7pWka9vs9aZqyXq8R0+mU5/OJoihcLhfG4zFBENDtdjmdToj3+81yueTz+WCaJnEcM5/PKcsSXdcRsizjeR6j0YjH40Gr1cJxHAaDAbfbDVHXNbvdjiRJWK1WfL9fLMsiyzI2mw1CVVV836fT6XA8HplMJoRhSK/X43w+I6IoYjabURQFmqbxer1YLBZUVYVhGAhJkrBtm36/z/V6pd1u47ouw+GQ+/3OH4/Fn8FvF/NxAAAAAElFTkSuQmCC" x="0" y="0" width="5" height="5" result="image1"/>
+    <feTile x="0" y="0" in="image1" result="tile"/>
+    <feBlend mode="overlay" x="0%" y="0%" in="blend1" in2="tile" result="blend2"/>
+    <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncR type="discrete" tableValues="0 0.835"/>
+        <feFuncG type="discrete" tableValues="0 0.761"/>
+        <feFuncB type="discrete" tableValues="0 0.687"/>
+      </feComponentTransfer>
+  </filter>
+</svg>
+
+<style>
+  .dithered-image {
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+  }
+</style>

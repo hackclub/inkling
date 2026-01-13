@@ -1,0 +1,43 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Callout from "../components/Callout.astro";
+---
+
+<Layout title = "What to build?">
+    <script>
+        import { annotate } from 'rough-notation';
+        const highlights = document.querySelectorAll('.highlight');
+        const circles = document.querySelectorAll('.circle');
+
+        highlights.forEach(e => {
+            const annotation = annotate(e as HTMLElement, { type: 'highlight', color: "#e6e685", animationDuration: 1500 });
+            annotation.show();
+        });
+        circles.forEach(e => {
+            const annotation = annotate(e as HTMLElement, { type: 'circle', animationDuration: 1500 });
+            annotation.show();
+        });
+
+
+    </script>
+        <Callout title = "what can you make?">
+        <p>The best projects are <span class = "circle">creative and complex!</span> Think about what would be helpful as a display beside your desk. Here are some basic ideas to get you started.</p>
+        <ul>
+            <li>A <span class = "highlight">dashboard</span> which hooks into your school's system to automatically display your upcoming tests and assignments.</li>
+            <li>An <span class = "highlight">alternative Slack/Discord client</span>.</li>
+            <li>A <span class = "highlight">tracker</span> for public transport close to your house.</li>
+            <li>A dashboard to <span class = "highlight">control the music</span> you're currently playing.</li>
+            <li>An <span class = "highlight">idle game</span> that adapts to the time of day.</li>
+            <li>A <span class = "highlight">study app</span> rewarding productive behaviour, similar to Forest.</li>
+        </ul>
+        <br/>
+        <p>Some things I personally want to see are:</p>
+        <ul>
+            <li>A <span class = "highlight">display for messages/drawings</span> people can send to you (via a web frontend, Slack bot, whatever!).</li>
+            <li>One of those GitHub contribution graph-esque habit trackers that you can update daily.</li>
+        </ul>
+    </Callout>
+
+    <p>The guides that this website provides will mainly be centred around development for the Kindle. Note that with this YSWS, Kindle scriptlets or Mesquito projects will be held to a higher standard and may require additional work to qualify for a prize. However, if you want to create an alternate project (for example: porting <a target = "_blank" href = "https://rmkit.dev/apps/sas">SAS</a> to Kindle) relevant to an e-ink device, I'll also accept those! </p>
+
+</Layout>

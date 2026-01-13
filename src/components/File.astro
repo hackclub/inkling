@@ -1,0 +1,19 @@
+---
+interface Props {
+    name: string;
+    url?: string;
+    image?: string;
+    className?: string;
+}
+
+const { name, url, image, className } = Astro.props;
+---
+
+<div class = {`py-2 w-36 ${className || ""}`} >
+    <a href = {url}>
+    <div class = "h-48 border border-amber-950 p-2 bg-amber-50 wrap-break-word">
+        {image && <img src={image} alt={name} class="w-full h-auto mb-2 rounded-md" />}
+    </div>
+     <p>{name}</p> 
+    </a>
+</div>

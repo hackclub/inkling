@@ -1,0 +1,65 @@
+---
+interface Props {
+  tabs: string[];
+}
+
+const { tabs } = Astro.props;
+import Subheading from './Subheading.astro';
+---
+
+<div class="tabs">
+  <div class="tab-buttons flex flex-row gap-4">
+    {tabs.map((tab, index) => (
+      <button data-tab={index}>
+        <Subheading data-tab = {index} name = {tab} />
+      </button>
+    ))}
+  </div>
+  
+  <div class="tab-content w-full">
+    <slot />
+  </div>
+</div>
+
+<script>
+  const buttons = document.querySelectorAll('.tab-buttons button');
+  const contents = document.querySelectorAll('.tab-panel');
+  const subheadings = document.querySelectorAll('.subheading')
+
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      const tabIndex = button.getAttribute('data-tab');
+
+      subheadings.forEach(subheading => {
+        subheading.classList.remove('active');
+      });
+
+      const firstChild = button.children[0];
+      if (firstChild) {
+        firstChild.classList.add('active');
+      }
+
+      contents.forEach((content, index) => {
+        (content as HTMLElement).style.display = index.toString() === tabIndex ? 'block' : 'none';
+      });
+    });
+  });
+  
+  contents.forEach((content, index) => {
+    (content as HTMLElement).style.display = index === 0 ? 'block' : 'none';
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const firstButton = buttons[0];
+    const firstContent = contents[0];
+    const firstSubheading = firstButton?.children[0];
+
+    if (firstSubheading) {
+      firstSubheading.classList.add('active');
+    }
+
+    if (firstContent) {
+      (firstContent as HTMLElement).style.display = 'block';
+    }
+  });
+</script>
