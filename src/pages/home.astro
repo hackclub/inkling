@@ -10,30 +10,37 @@ import DitherImage from "../components/DitherImage.astro"
 	<Layout title = "Home">
 		<script>
 			import { annotate, annotationGroup } from 'rough-notation';
-			const a1 = annotate(document.querySelector('.highlight') as HTMLElement, { type: 'highlight', color: "#e6e685", animationDuration: 2000 });			
+			const a1 = annotate(document.querySelector('.highlight') as HTMLElement, { type: 'highlight', color: "#e6e685", animationDuration: 2000, multiline: true });			
 			const a2 = annotate(document.querySelector('.rect') as HTMLElement, { type: 'box', color: "#cc7b70", strokeWidth: 2,  animationDuration: 2000 });			
 			const a3 = annotate(document.querySelector('.bracketl') as HTMLElement, { type: 'bracket', color: "#cc7b70", strokeWidth: 2,  animationDuration: 2000, brackets: ["left"]});			
 			const a4 = annotate(document.querySelector('.bracketr') as HTMLElement, { type: 'bracket', color: "#cc7b70", strokeWidth: 2,  animationDuration: 2000, brackets: ["right"]});			
-			const ag = annotationGroup([a1, a2, a3, a4]);
+			const a5 = annotate(document.querySelector('.highlight2') as HTMLElement, { type: 'highlight', color: "#e6e685", animationDuration: 2000, multiline: true });			
+
+			const ag = annotationGroup([a1, a2, a5, a3, a4]);
 			ag.show();
 		</script>
 		<p>Tinker - a <span class = "highlight">YSWS about making e-ink applications.</span></p> 
 		<br/>
 		<div class = "flex flex-col md:flex-row gap-4">
+			<img class = "hidden md:visible md:inline absolute left-10 w-32 opacity-80" src = "LMNMz0.png"/>
 			<div>
-				<p>E-ink is a power-efficient method of displaying content on a screen, and are known for being easy on the eyes. FYI, the effect you see when you reload this page simulates an 'epaper refresh'.</p>
+				<p>E-ink is a power-efficient method of displaying content on a screen, and are known for being easy on the eyes. If you've ever heard of a Kindle - that's the most prominent example of an e-ink device! <br/> FYI, the effect you see when you reload this page simulates an 'epaper refresh'. On an actual e-ink device, this kind of full-screen refresh is only done sporadically.</p>
 				<br/>
 			</div>
 			<DitherImage className = "w-64 h-28 object-cover" alt = "a" src  = "https://media.licdn.com/dms/image/v2/D5612AQE8NiooxTxA3w/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1695825196046?e=2147483647&v=beta&t=2zU71mKLxGihkNQB5eMDjCgbD7srasN1gyEqowXMGV4"/>
+
+		<label>
+
 		</div>
 		<h2>My files</h2>
 		<div class = "flex flex-row flex-wrap gap-4 justify-between">
+			<img class = "hidden md:visible md:inline absolute right-24 w-35 opacity-80" src = "dxCWTn.png"/>
 			<Tabs tabs = {["Guides", "Submissions"]}>
 				<div class = "tab-panel">
 					<div class = "flex flex-row flex-wrap justify-between gap-4">
 						<File name = "What to build" url = "/build" className = "rect"/>
-						<File name = "Modding a Kindle" url = "/kindle"/>
-						<File name = "Submit" url = "/sdfkjsd"/>
+						<File name = "Creating Kindle apps" url = "/kindle"/>
+						<File name = "Submit" url = "/submit"/>
 					</div>
 				</div>
 
@@ -48,25 +55,29 @@ import DitherImage from "../components/DitherImage.astro"
 			<div>
 				<Subheading name = "Prizes"/>
 
-				<Callout title = "cool projects">
-					<div class = "flex flex-row gap-4 justify-between">
-						<p>My favourite projects will also get an NFC-powered eink keychain with a 3D-printed case! <br/> Because of how eink works, these tags don't actually have a battery and can simply change their image with NFC. Isn't that awesome?</p>
-						<DitherImage className = "size-48" src = "https://preview.redd.it/i-got-an-eink-keychain-still-cant-believe-it-has-no-battery-v0-csk5p0g7936g1.jpeg?width=1080&crop=smart&auto=webp&s=cc20f074afdaf33bceafff28b21f14a8378481bd" alt = "Eink keychain example"/>
+				<div class = "flex flex-col gap-6">
+			<img class = "hidden md:visible md:inline absolute left-10 w-48 opacity-80" src = "YtHy7h.png"/>
+
+					<Callout title = "COOL PROJECT BONUS">
+						<div class = "flex flex-col md:flex-row gap-4 justify-between">
+						<p>My favourite projects will also get an <span class = "highlight2">NFC-powered e-ink keychain with a 3D-printed case</span> (you can qualify for this even if you don't meet the hour count for the other prizes if I like your project :p)! <br/><br/> Because of how e-ink works, these keychains don't actually have a battery and can simply change their image with the power it gets when you tap it once to your phone. Isn't that awesome?</p>
+						<DitherImage className = "size-48" src = "https://preview.redd.it/i-got-an-e-ink-keychain-still-cant-believe-it-has-no-battery-v0-csk5p0g7936g1.jpeg?width=1080&crop=smart&auto=webp&s=cc20f074afdaf33bceafff28b21f14a8378481bd" alt = "e-ink keychain example"/>				
+						</div>
+					</Callout>
+					<div class = "flex flex-col md:flex-row gap-4 justify-between items-center">
+						<p class = "basis-1/2">Spend at least 8 hours on a Tinker project to qualify for one of these (or a card grant to get a pre-owned one)</p>
+						<div class = "flex flex-row flex-wrap gap-4 bracketl">
+							<File name = "Kindle Paperwhite/Kobo e-reader" description = "The traditional ereader!" url = "https://en.wikipedia.org/wiki/Amazon_Kindle_devices"/>
+						</div>
 					</div>
-				</Callout>
-				<div class = "flex flex-row gap-4 justify-between items-center">
-					<p class = "basis-1/2">Spend at least 8 hours on a Tinker project to qualify for one of these (or a card grant to get a pre-owned one)</p>
-					<div class = "flex flex-row flex-wrap gap-4 bracketl">
-						<File name = "Kindle Paperwhite/Kobo e-reader" description = "The traditional ereader!" url = "https://en.wikipedia.org/wiki/Amazon_Kindle_devices"/>
+					<div class = "flex flex-col-reverse md:flex-row gap-4 justify-between items-center">
+						<div class = "flex flex-row flex-wrap gap-4 justify-center bracketr">
+							<File name = "XTe-ink X4" description = "Small, portable and snaps on to your phone" url = "https://www.xte-ink.com/products/xte-ink-x4"/>
+							<File name = "TRMNL Display DIY kit" description = "Open source and fully hackable" url = "https://usetrmnl.com/"/>
+							<File name = "another e-ink screen or device" description = "Ask about it for a quote :p"/>
+						</div>
+						<p class = "basis-1/3">Spend at least 12 hours on a project to qualify for one of these (or get a card grant for it)</p>
 					</div>
-				</div>
-				<div class = "flex flex-row gap-4 justify-between items-center">
-					<div class = "flex flex-row flex-wrap gap-4 bracketr">
-						<File name = "XTEINK X4" description = "Small, portable and snaps on to your phone" url = "https://www.xteink.com/products/xteink-x4"/>
-						<File name = "TRMNL Display DIY kit" description = "Open source and fully hackable" url = "https://usetrmnl.com/"/>
-						<File name = "another e-ink screen or device" description = "Ask about it for a quote :p"/>
-					</div>
-					<p class = "basis-1/3">Spend at least 12 hours on a project to qualify for one of these (or get a card grant for it)</p>
 				</div>
 			</div>
 		</div>

@@ -14,9 +14,7 @@ const { title } = Astro.props;
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Tinker {title ? "- " + title : ""}</title>
-	</head>
-
-	<script>		
+		<script>		
 		const isPreview = location.href.includes('fullcpgrid');
 		const ditherImages = document.querySelectorAll('.ditherImage');
 
@@ -31,21 +29,68 @@ const { title } = Astro.props;
 
 		setDitherImageSizesToPixelRatio();
 		window.addEventListener("resize", setDitherImageSizesToPixelRatio);
+		const status = document.getElementById("status");
+
+		function toggleEink(){
+			console.log("iw as clicked")
+			const main = document.getElementById("body");
+			let crtEnabled = localStorage.getItem("einkEnabled") === "true";
+			if (crtEnabled) {
+				main!.classList.remove("eink-reload");
+				localStorage.setItem("einkEnabled", "false");
+				crtEnabled = false
+			} else {
+				main!.classList.add("eink-reload");
+				localStorage.setItem("einkEnabled", "true");
+				crtEnabled = true;
+			}
+			status!.innerHTML = crtEnabled ? "on" : "off";
+
+		}
+
+			window.addEventListener("DOMContentLoaded", () => {
+				const main = document.getElementById("body");
+				if (localStorage.getItem("einkEnabled") == null){
+					localStorage.setItem("einkEnabled", "true");
+					status!.innerHTML = "on"
+				} 
+
+				if (localStorage.getItem("einkEnabled") === "true") {
+					main!.classList.add("eink-reload");
+					status!.innerHTML = "on"
+				}
+
+				if (localStorage.getItem("einkEnabled") === "false") {
+					main!.classList.remove("eink-reload");
+					status!.innerHTML = "off"
+				}
+			});
+
+			window.toggleEink = toggleEink
+
 	</script>
 
-    <body class = "eink-reload w-screen bg-[#fef7dc] min-h-screen bg-[url(grid.svg)]">
-		<main class = "w-7/12 mx-auto py-5 flex flex-col gap-4">
+	</head>
+
+
+    <body id = "body" class = "w-screen bg-[#fef7dc] min-h-screen bg-[url(grid.svg)]">
+		<main class = "w-11/12 md:w-7/12 mx-auto py-5 flex flex-col gap-4">
         	{/*  <header class = "w-full *:bg-[#fef7dc] max-h-screen flex flex-row *:grow *:text-center divide-x divide-amber-950 border border-amber-950 *:p-2">
 				<p>home</p>
 				<p>icon</p>
 				<p>icon2</p>
 			</header> */}
-			<div class = "*:eink-reload">
+			<div class = "">
 				{title && <a href = "/home">go home</a>}
 				{title && <h1>{title}</h1> }
 				<slot/>
+
+				<button class = {`${title && "mt-12"} text-sm w-full text-center mx-auto font-serif`} id="toggle-eink" onclick="toggleEink()">eink reload effect: <span id = "status"></span></button>
+				{title && 
+					<div class = "text-center text-sm mx-auto">
+						<p>a hack club ysws | open source at <a target = "_blank" href = "https://github.com/hackclub/tinker">hackclub/tinker</a></p>
+					</div>}
 			</div>
 		</main>
-
 	</body>
 </html>
