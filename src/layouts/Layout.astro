@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css'
 interface Props {
-	title: string;
+	title?: string;
 }
 
 const { title } = Astro.props;
@@ -13,7 +13,7 @@ const { title } = Astro.props;
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>Tinker {title ? "- " + title : ""}</title>
 	</head>
 
 	<script>		
@@ -35,13 +35,14 @@ const { title } = Astro.props;
 
     <body class = "eink-reload w-screen bg-[#fef7dc] min-h-screen bg-[url(grid.svg)]">
 		<main class = "w-7/12 mx-auto py-5 flex flex-col gap-4">
-        	<header class = "w-full *:bg-[#fef7dc] max-h-screen flex flex-row *:grow *:text-center divide-x divide-amber-950 border border-amber-950 *:p-2">
+        	{/*  <header class = "w-full *:bg-[#fef7dc] max-h-screen flex flex-row *:grow *:text-center divide-x divide-amber-950 border border-amber-950 *:p-2">
 				<p>home</p>
 				<p>icon</p>
 				<p>icon2</p>
-			</header>
-			<div>
-				<h1>{title}</h1>
+			</header> */}
+			<div class = "*:eink-reload">
+				{title && <a href = "/home">go home</a>}
+				{title && <h1>{title}</h1> }
 				<slot/>
 			</div>
 		</main>

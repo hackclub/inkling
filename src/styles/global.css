@@ -33,6 +33,10 @@ a {
 .active { 
     @apply bg-slate-800/10 border p-0 px-1
 }
+
+button > h3.active {
+    @apply rounded-t-sm bg-[#fef7dc] border-b-0
+}
 /* E-Ink Reload Effect */
 .eink-reload {
   animation: eink-reload 0.4s ease-in-out;

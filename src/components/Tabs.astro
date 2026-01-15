@@ -7,16 +7,16 @@ const { tabs } = Astro.props;
 import Subheading from './Subheading.astro';
 ---
 
-<div class="tabs">
-  <div class="tab-buttons flex flex-row gap-4">
+<div class="tabs w-full">
+  <div class="tab-buttons flex flex-row gap-4 w-full m-0">
     {tabs.map((tab, index) => (
-      <button data-tab={index}>
-        <Subheading data-tab = {index} name = {tab} />
+      <button data-tab={index} class = "-my-3">
+        <Subheading data-tab = {index} name = {tab} className = ""/>
       </button>
     ))}
   </div>
   
-  <div class="tab-content w-full">
+  <div class="tab-content w-full border p-4 rounded-b-sm bg-[#fef7dc]">
     <slot />
   </div>
 </div>

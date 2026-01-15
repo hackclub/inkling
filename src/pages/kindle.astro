@@ -1,0 +1,19 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Callout from "../components/Callout.astro";
+---
+
+<Layout title = "kindle">
+    <p>The <a target = "_blank" href = "https://kindlemodding.org/">Kindle modding guide</a> is the holy grail for learning about making your own software modifications to the Kindle.</p>
+    <p>Because you (probably) don't have a device available with you to test, following <a target = "_blank" href = "https://kindlemodding.org/kindle-dev/gtk-tutorial/prerequisites.html">the GTK tutorial</a> will walk you through cross-compilation, resulting in a version of your app you can run on your own device as well as the Kindle.</p>
+    <p>You'll submit the generated binaries when you ship your project.</p>
+
+    <h3>Modding a physical Kindle</h3>
+
+    <Callout title = "Click me!">
+        <a target = "_blank" href = "https://kindlemodding.org/kindle-models.html">https://kindlemodding.org/kindle-models.html</a>
+    </Callout>
+    
+    <p>The device you get from this YSWS may vary based on availability, but all should be able to be jailbroken through various methods. MAKE SURE YOU DO NOT TURN YOUR KINDLE WIFI ON BEFORE READING THROUGH THESE GUIDES!</p>
+    <p>Why? Each jailbreak version depends on the Kindle's current firmware version, and there's a chance that a new patch will be released preventing you from being able to jailbreak your Kindle. Keep it in Flight Mode unless the guide instructs otherwise.</p>
+</Layout>
