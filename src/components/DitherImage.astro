@@ -25,9 +25,9 @@ const filterId = `dither-${Math.random().toString(36).substr(2, 9)}`;
     <feBlend mode="overlay" x="0%" y="0%" in="blend1" in2="tile" result="blend2"/>
     <feColorMatrix type="saturate" values="0"/>
       <feComponentTransfer>
-        <feFuncR type="discrete" tableValues="0 0.835"/>
-        <feFuncG type="discrete" tableValues="0 0.761"/>
-        <feFuncB type="discrete" tableValues="0 0.687"/>
+        <feFuncR type="discrete" tableValues="0.5 0.835"/>
+        <feFuncG type="discrete" tableValues="0.5 0.761"/>
+        <feFuncB type="discrete" tableValues="0.5 0.687"/>
       </feComponentTransfer>
   </filter>
 </svg>

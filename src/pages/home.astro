@@ -21,7 +21,7 @@ import DitherImage from "../components/DitherImage.astro"
 		<br/>
 		<div class = "flex flex-col md:flex-row gap-4">
 			<div>
-				<p>E-ink is a power-efficient method of displaying content on a screen, and are known for being easy on the eyes.</p>
+				<p>E-ink is a power-efficient method of displaying content on a screen, and are known for being easy on the eyes. FYI, the effect you see when you reload this page simulates an 'epaper refresh'.</p>
 				<br/>
 			</div>
 			<DitherImage className = "w-64 h-28 object-cover" alt = "a" src  = "https://media.licdn.com/dms/image/v2/D5612AQE8NiooxTxA3w/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1695825196046?e=2147483647&v=beta&t=2zU71mKLxGihkNQB5eMDjCgbD7srasN1gyEqowXMGV4"/>
@@ -47,8 +47,15 @@ import DitherImage from "../components/DitherImage.astro"
 
 			<div>
 				<Subheading name = "Prizes"/>
+
+				<Callout title = "cool projects">
+					<div class = "flex flex-row gap-4 justify-between">
+						<p>My favourite projects will also get an NFC-powered eink keychain with a 3D-printed case! <br/> Because of how eink works, these tags don't actually have a battery and can simply change their image with NFC. Isn't that awesome?</p>
+						<DitherImage className = "size-48" src = "https://preview.redd.it/i-got-an-eink-keychain-still-cant-believe-it-has-no-battery-v0-csk5p0g7936g1.jpeg?width=1080&crop=smart&auto=webp&s=cc20f074afdaf33bceafff28b21f14a8378481bd" alt = "Eink keychain example"/>
+					</div>
+				</Callout>
 				<div class = "flex flex-row gap-4 justify-between items-center">
-					<p class = "basis-1/2">Spend at least 7 hours on a Tinker project to qualify for one of these.</p>
+					<p class = "basis-1/2">Spend at least 8 hours on a Tinker project to qualify for one of these (or a card grant to get a pre-owned one)</p>
 					<div class = "flex flex-row flex-wrap gap-4 bracketl">
 						<File name = "Kindle Paperwhite/Kobo e-reader" description = "The traditional ereader!" url = "https://en.wikipedia.org/wiki/Amazon_Kindle_devices"/>
 					</div>
@@ -59,7 +66,7 @@ import DitherImage from "../components/DitherImage.astro"
 						<File name = "TRMNL Display DIY kit" description = "Open source and fully hackable" url = "https://usetrmnl.com/"/>
 						<File name = "another e-ink screen or device" description = "Ask about it for a quote :p"/>
 					</div>
-					<p class = "basis-1/3">Spend at least 12 hours on a project to qualify for one of these</p>
+					<p class = "basis-1/3">Spend at least 12 hours on a project to qualify for one of these (or get a card grant for it)</p>
 				</div>
 			</div>
 		</div>
