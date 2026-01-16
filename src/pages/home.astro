@@ -15,8 +15,9 @@ import DitherImage from "../components/DitherImage.astro"
 			const a3 = annotate(document.querySelector('.bracketl') as HTMLElement, { type: 'bracket', color: "#cc7b70", strokeWidth: 2,  animationDuration: 2000, brackets: ["left"]});			
 			const a4 = annotate(document.querySelector('.bracketr') as HTMLElement, { type: 'bracket', color: "#cc7b70", strokeWidth: 2,  animationDuration: 2000, brackets: ["right"]});			
 			const a5 = annotate(document.querySelector('.highlight2') as HTMLElement, { type: 'highlight', color: "#e6e685", animationDuration: 2000, multiline: true });			
+			const a6 = annotate(document.querySelector('.circle') as HTMLElement, { type: 'bracket', color: "#cc7b70", animationDuration: 2000, brackets: ["left", "right"], multiline: true });			
 
-			const ag = annotationGroup([a1, a2, a5, a3, a4]);
+			const ag = annotationGroup([a1, a2, a6, a5, a3, a4]);
 			ag.show();
 		</script>
 		<p>Tinker - a <span class = "highlight">YSWS about making e-ink applications.</span></p> 
@@ -57,13 +58,14 @@ import DitherImage from "../components/DitherImage.astro"
 
 				<div class = "flex flex-col gap-6">
 			<img class = "hidden md:visible md:inline absolute left-10 w-48 opacity-80" src = "YtHy7h.png"/>
-
-					<Callout title = "COOL PROJECT BONUS">
-						<div class = "flex flex-col md:flex-row gap-4 justify-between">
-						<p>My favourite projects will also get an <span class = "highlight2">NFC-powered e-ink keychain with a 3D-printed case</span> (you can qualify for this even if you don't meet the hour count for the other prizes if I like your project :p)! <br/><br/> Because of how e-ink works, these keychains don't actually have a battery and can simply change their image with the power it gets when you tap it once to your phone. Isn't that awesome?</p>
-						<DitherImage className = "size-48" src = "https://hc-cdn.hel1.your-objectstorage.com/s/v3/1080b6ca24048cef_image.png" alt = "e-ink keychain example (credit to u/simplan)"/>				
-						</div>
-					</Callout>
+					<div class = "circle">
+						<Callout title = "COOL PROJECT BONUS">
+							<div class = "flex flex-col md:flex-row gap-4 justify-between">
+							<p>My favourite projects will also get an <span class = "highlight2">NFC-powered e-ink keychain with a 3D-printed case</span> (you can qualify for this even if you don't meet the hour count for the other prizes if I like your project :p)! <br/><br/> Because of how e-ink works, these keychains don't actually have a battery and can simply change their image with the power it gets when you tap it once to your phone. Isn't that awesome?</p>
+							<DitherImage className = "size-48" src = "https://hc-cdn.hel1.your-objectstorage.com/s/v3/1080b6ca24048cef_image.png" alt = "e-ink keychain example (credit to u/simplan)"/>				
+							</div>
+						</Callout>
+					</div>
 					<div class = "flex flex-col md:flex-row gap-4 justify-between items-center">
 						<p class = "basis-1/2">Spend at least 8 hours on a Tinker project to qualify for one of these (or a card grant to get a pre-owned one)</p>
 						<div class = "flex flex-row flex-wrap gap-4 bracketl">
@@ -71,7 +73,7 @@ import DitherImage from "../components/DitherImage.astro"
 						</div>
 					</div>
 					<div class = "flex flex-col-reverse md:flex-row gap-4 justify-between items-center">
-						<div class = "flex flex-row flex-wrap gap-4 justify-center bracketr">
+						<div class = "flex flex-row flex-wrap gap-4 items-center bracketr">
 							<File name = "XTeink X4" image="https://hc-cdn.hel1.your-objectstorage.com/s/v3/d51661d825f2f756_image.png" description = "Small, portable and snaps on to your phone" url = "https://www.xteink.com/products/xteink-x4"/>
 							<File name = "TRMNL Display DIY kit" image = "https://hc-cdn.hel1.your-objectstorage.com/s/v3/a234aab1f7cb0905_image.png" description = "Open source and fully hackable" url = "https://usetrmnl.com/"/>
 							<File name = "another e-ink screen or device" description = "Ask about it for a quote :p"/>
