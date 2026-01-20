@@ -1,3 +1,3 @@
-# tinker
+# inkling
 
-A YSWS about making e-ink apps! Running from January 16 to February 16.
+A YSWS about making e-ink apps! Running from January 20 to February 20.

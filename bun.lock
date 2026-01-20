@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "tinker",
+      "name": "inkling",
       "dependencies": {
         "@tailwindcss/vite": "^4.1.18",
         "animejs": "^4.2.2",

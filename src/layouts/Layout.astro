@@ -13,7 +13,7 @@ const { title } = Astro.props;
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Tinker {title ? "- " + title : ""}</title>
+		<title>inkling {title ? "- " + title : ""}</title>
 		<script>		
 		const isPreview = location.href.includes('fullcpgrid');
 		const ditherImages = document.querySelectorAll('.ditherImage');
@@ -88,7 +88,7 @@ const { title } = Astro.props;
 				<button class = {`${title && "mt-12"} text-sm w-full text-center mx-auto font-serif`} id="toggle-eink" onclick="toggleEink()">eink reload effect: <span id = "status"></span></button>
 				{title && 
 					<div class = "text-center text-sm mx-auto">
-						<p>a hack club ysws | open source at <a target = "_blank" href = "https://github.com/hackclub/tinker">hackclub/tinker</a></p>
+						<p>a hack club ysws | open source at <a target = "_blank" href = "https://github.com/hackclub/inkling">hackclub/inkling</a></p>
 					</div>}
 			</div>
 		</main>
