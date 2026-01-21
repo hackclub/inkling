@@ -4,10 +4,42 @@ import Callout from "../components/Callout.astro";
 ---
 
 <Layout title = "kindle">
-    <p>The <a target = "_blank" href = "https://kindlemodding.org/">Kindle modding guide</a> is the holy grail for learning about making your own software modifications to the Kindle.</p>
-    <p>Because you (probably) don't have a device available with you to test, following <a target = "_blank" href = "https://kindlemodding.org/kindle-dev/gtk-tutorial/prerequisites.html">the GTK tutorial</a> will walk you through cross-compilation, resulting in a version of your app you can run on your own device as well as the Kindle.</p>
-    <p>You'll submit the generated binaries when you ship your project.</p>
+    <p>The <a target = "_blank" href = "https://kindlemodding.org/">Kindle modding guide</a>, as is the linked Discord, is the holy grail for learning about making your own software modifications to the Kindle.</p>
+    
+    <h3>GTK</h3>
+    <p>Because you (probably) don't have a device available with you to test, following <a target = "_blank" href = "https://kindlemodding.org/kindle-dev/gtk-tutorial/prerequisites.html">the GTK tutorial</a> will walk you through setting up cross-compilation, resulting in a version of your app you can run on your own device as well as the Kindle.</p>
+    <p>Templates for the GTK option are available in <a href = "https://github.com/clintharrison/template-kindle-gtk">C++</a> and <a href = "https://github.com/clintharrison/template-kindle-gtk/tree/clint/go-gtk">Golang</a>.</p>
 
+    <p>You'll submit the generated binaries when you ship your project.</p>
+    <p>This is the most well-documented version but is slightly harder to get a working development environment. Feel free to ask if you have questions on how to set it up!</p>
+    
+    <h3>Rust</h3>
+    <p>Not well documented, but it's <a href = "https://aveygo.github.io/posts/rust_compile_kindle/">possible.</a></p>
+
+    <h3>Kindle React Native</h3>
+    <p>A <a href = "https://github.com/Lukas1h/react-native-kindle">Kindle-specific React Native</a> library exists, combined with a <a href = "https://github.com/Lukas1h/KPPLauncher">launcher</a> for it. If you don't already own a Kindle, this option is difficult to test.</p>
+
+    <h3>Mesquito</h3>
+    <p><a href = "https://kindlemodding.org/mesquito/development/getting-started.html">Mesquito</a> - the simplest of the three options - making apps with HTML, CSS and JS. Note that there's a higher bar for Mesquito submissions, if your Mesquito app is not original (to-do list app/generic port of an existing game/anything extremely vibecoded), it will be rejected! If you want to make something with Mesquito but aren't sure whether it'd be approved, please ask.</p>
+    <p>Be sure to read up on the <a href = "https://kindlemodding.org/wafs-and-mesquite/the-kindle-object/index.html">Kindle Object items available to you to work with</a> as you follow the <a href = "https://kindlemodding.org/mesquito/development/tutorial.html">tutorial.</a></p>
+    
+    <h3>Bash scripts</h3>
+    <p><a href = "https://kindlemodding.org/kindle-dev/scriptlets.html">Scriptlets</a> can go pretty far. If you don't need interactivity, you can also use them to continuously fetch an image that you dynamically generate from a server.</p>
+
+    <h3>A note on e-ink displays</h3>
+    <p>E-ink looks best in light mode with a very generic, plain colour palette - none of the devices being offered as prizes support colour e-ink yet. Don't develop your app with colours in mind, unless you also offer an e-ink theme (think black and white, essentially)</p>
+
+    <h3>Testing your binaries</h3>
+    
+    <p>The GTK options allow you to crosscompile for your own device, which means this section isn't necessary if you're going with that. Otherwise, if you happen to own your own device you can test there, or set up <a href = "https://github.com/kiansheik/qemu-kindle/">qemu-kindle</a> (read the repository instructions!) if you're using something else.</p>
+    <p>The qemu-kindle instructions are intended for MacOS but work on Linux with a few adjustments.</p>
+        <ul>
+            <li>The ARMv7 crosscompiler that can target Kindle glibc you can get by following the first steps in the <a href = "https://kindlemodding.org/kindle-dev/gtk-tutorial/prerequisites.html">GTK tutorial</a> to set up the toolchain and Kindle SDK on your own device.</li>
+            <li>The rootfs.img file can be extracted by using <a href = "https://github.com/NiLuJe/KindleTool/">kindletool</a> with binaries accessible from the links <a href = "https://github.com/KindleModding/kindle-sdk/blob/0d42abf444aa4dd50ef05428481da32be409c7e1/gen-sdk.sh#L260">here</a>, depending on what you're trying to build for - kindlehf should be adequate!</li>
+            <li>The ARMMP kernel package can be obtained from <a href = "https://security.debian.org/debian-security/pool/updates/main/l/linux/">here.</a></li>
+        </ul>
+    
+    
     <h3>Modding a physical Kindle</h3>
 
     <Callout title = "Click me!">
